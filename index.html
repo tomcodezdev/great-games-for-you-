@@ -1,10 +1,420 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Page Title</title>
+    <title>Great Games For You!</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f2f2f2;
+            color: #111111;
+            line-height: 1.5;
+        }
+        header {
+            background-color: #5b187a;
+            color: #ffffff;
+            text-align: center;
+            padding: 35px 20px;
+        }
+        .page-radio {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+        nav {
+            background-color: #333333;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        nav label {
+            color: #ffffff;
+            padding: 15px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 0;
+            display: inline-block;
+        }
+
+        nav label:hover {
+            background-color: #dddddd;
+            color: #000000;
+        }
+        #page-home:checked ~ nav label[for="page-home"],
+        #page-library:checked ~ nav label[for="page-library"],
+        #page-intros:checked ~ nav label[for="page-intros"],
+        #page-contact:checked ~ nav label[for="page-contact"] {
+            background-color: #5b187a;
+            color: #ffffff;
+        }
+        #page-home:focus-visible ~ nav label[for="page-home"],
+        #page-library:focus-visible ~ nav label[for="page-library"],
+        #page-intros:focus-visible ~ nav label[for="page-intros"],
+        #page-contact:focus-visible ~ nav label[for="page-contact"] {
+            outline: 3px solid #ffd54f;
+            outline-offset: -3px;
+        }
+        .page-view {
+            display: none;
+        }
+
+        #page-home:checked ~ #view-home,
+        #page-library:checked ~ #view-library,
+        #page-intros:checked ~ #view-intros,
+        #page-contact:checked ~ #view-contact {
+            display: flex;
+        }
+        .container {
+            flex-wrap: wrap;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        aside.side {
+            flex: 30%;
+            background-color: #e4e4e4;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        main.main {
+            flex: 70%;
+            background-color: #ffffff;
+            padding: 25px;
+            box-sizing: border-box;
+        }
+        .box {
+            background-color: #f4f4f4;
+            border: 1px solid #cccccc;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .blurb {
+            background-color: #f4f4f4;
+            border-left: 5px solid #5b187a;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+            img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 10px 0;
+            border: 1px solid #999999;
+        }
+
+        .citation {
+            font-size: 0.85em;
+            color: #444444;
+            font-style: italic;
+            margin-top: 4px;
+            margin-bottom: 18px;
+        }
+        .form-label {
+            display: block;
+            font-weight: bold;
+            margin-top: 12px;
+            margin-bottom: 4px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #777777;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        .btn-submit {
+            display: inline-block;
+            background-color: #5b187a;
+            color: #ffffff;
+            border: none;
+            padding: 10px 18px;
+            margin-top: 15px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-submit:hover {
+            background-color: #3d0f52;
+        }
+        footer {
+            background-color: #333333;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .footer-links label {
+            color: #e6c6ff;
+            text-decoration: underline;
+            cursor: pointer;
+            margin: 0 6px;
+            display: inline-block;
+        }
+
+        .footer-links label:hover {
+            color: #ffffff;
+        }
+        }
+    </style>
 </head>
 <body>
-  <h1>This is a Heading</h1>
-  <p>This is a paragraph.</p>
+    <input type="radio" name="site-page" id="page-home" class="page-radio" checked>
+    <input type="radio" name="site-page" id="page-library" class="page-radio">
+    <input type="radio" name="site-page" id="page-intros" class="page-radio">
+    <input type="radio" name="site-page" id="page-contact" class="page-radio">
+    <header>
+        <h1>Great Games For You!</h1>
+        <p>Find your next favorite video game today!</p>
+    </header>
+    <nav aria-label="Main Navigation">
+        <label for="page-home">Home</label>
+        <label for="page-library">Game Library</label>
+        <label for="page-intros">Game Introductions</label>
+        <label for="page-contact">Contact &amp; Bugs</label>
+    </nav>
+    <div class="container page-view" id="view-home">
+        <aside class="side">
+            <h2>About This Website</h2>
+            <p>
+                Welcome to <strong>Great Games For You!</strong> This website helps gamers discover the best video games to play based on their interests, experience level, and favorite genres.
+            </p>
+
+            <h3>Popular Genres</h3>
+            <ul>
+                <li>Adventure</li>
+                <li>Action</li>
+                <li>Sports</li>
+                <li>RPG (Role-Playing Games)</li>
+                <li>Sandbox &amp; Survival</li>
+            </ul>
+        </aside>
+
+        <main class="main">
+            <div class="blurb">
+                <h2>How This Website Works</h2>
+                <p>
+                    Not sure what to play next? Fill out our short Game Finder form below to match with a game style you will love. After finding your match, visit our <strong>Game Library</strong> to compare highest-rated, lowest-rated, overrated, and underrated games, or read our <strong>Game Introductions</strong> to learn how to get started!
+                </p>
+            </div>
+
+            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800"
+                 alt="Retro handheld console and gaming setup on a wooden desk"
+                 onerror="this.src='https://placehold.co/800x450/5b187a/ffffff?text=Great+Games+For+You';">
+            <p class="citation">Image Source: Photo by Lorenzo Herrera on Unsplash (unsplash.com/photos/w72a24brINI).</p>
+
+            <div class="box">
+                <h2>Short Game Finder Form</h2>
+                <p>Answer these quick questions to pick your favorite style of game, then jump to Game Introductions:</p>
+
+                <form action="#view-intros">
+                    <label class="form-label" for="genre">1. Which game genre sounds most fun to you?</label>
+                    <select id="genre" name="genre" required>
+                        <option value="">-- Choose a Genre --</option>
+                        <option value="sandbox">Building &amp; Exploring (Try Minecraft or Roblox)</option>
+                        <option value="action">Fast-Paced Action &amp; Battles (Try Fortnite)</option>
+                        <option value="sports">Competitive Sports (Try Rocket League)</option>
+                        <option value="rpg">Story &amp; Farming Adventure (Try Stardew Valley)</option>
+                    </select>
+
+                    <label class="form-label" for="players">2. How do you like to play?</label>
+                    <select id="players" name="players" required>
+                        <option value="">-- Choose Play Style --</option>
+                        <option value="solo">By myself (Single-player)</option>
+                        <option value="friends">With friends (Multiplayer)</option>
+                        <option value="both">Both solo and multiplayer</option>
+                    </select>
+
+                    <label class="form-label" for="platform">3. What device do you play on?</label>
+                    <input type="text" id="platform" name="platform" placeholder="Example: PC, PlayStation, Xbox, Switch, or Phone" required>
+
+                    <label for="page-intros" class="btn-submit">Find My Game &amp; View Introductions</label>
+                </form>
+            </div>
+        </main>
+    </div>
+    <div class="container page-view" id="view-library">
+        <aside class="side">
+            <h2>Rating Categories</h2>
+            <ul>
+                <li><strong>Highest Rated:</strong> Top critic and player scores.</li>
+                <li><strong>Underrated:</strong> Hidden gems that deserve more attention.</li>
+                <li><strong>Overrated:</strong> Very popular games with mixed player feedback.</li>
+                <li><strong>Lowest Rated:</strong> Games that struggle with ads, bugs, or repetitive gameplay.</li>
+            </ul>
+
+            <h3>Sources for Ratings</h3>
+            <p class="citation">
+                Game review scores and descriptions are referenced from Metacritic (metacritic.com) and IGN Game Reviews (ign.com).
+            </p>
+        </aside>
+
+        <main class="main">
+            <h2>Entire Library of Games</h2>
+            <p>Browse our full list of games sorted from highest rated to lowest rated, including underrated and overrated picks.</p>
+
+            <img src="https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=800"
+                 alt="Glowing neon wireless video game controller on a dark background"
+                 onerror="this.src='https://placehold.co/800x450/333333/ffffff?text=Game+Library';">
+            <p class="citation">Image Source: Photo by Javier Martínez on Unsplash (unsplash.com/photos/D4jRahaocDr).</p>
+
+            <div class="box">
+                <h3>1. Minecraft — Highest Rated (Score: 93/100)</h3>
+                <p><strong>Genre:</strong> Sandbox / Adventure | <strong>Category:</strong> Highest Rated</p>
+                <p>Build anything you can imagine, mine resources, and survive against monsters in an endless blocky world.</p>
+            </div>
+
+            <div class="box">
+                <h3>2. Stardew Valley — Underrated Gem (Score: 89/100)</h3>
+                <p><strong>Genre:</strong> RPG / Simulation | <strong>Category:</strong> Underrated</p>
+                <p>Often overlooked by action fans, this relaxing farming and town-building RPG offers hundreds of hours of content.</p>
+            </div>
+
+            <div class="box">
+                <h3>3. Rocket League — Highest Rated (Score: 86/100)</h3>
+                <p><strong>Genre:</strong> Sports / Action | <strong>Category:</strong> Highest Rated</p>
+                <p>Fast-paced arcade soccer played with rocket-powered cars. Easy to learn and exciting to master.</p>
+            </div>
+
+            <div class="box">
+                <h3>4. Fortnite — Overrated Pick (Score: 78/100)</h3>
+                <p><strong>Genre:</strong> Action / Battle Royale | <strong>Category:</strong> Overrated</p>
+                <p>Massive multiplayer battle royale with fun events, though steep building mechanics and constant updates can overwhelm new players.</p>
+            </div>
+
+            <div class="box">
+                <h3>5. Roblox — Mixed / Overrated Pick (Score: 70/100)</h3>
+                <p><strong>Genre:</strong> Sandbox / Multiplayer | <strong>Category:</strong> Overrated</p>
+                <p>Millions of user-created mini-games, though game quality varies greatly from creator to creator.</p>
+            </div>
+
+            <div class="box">
+                <h3>6. Generic Mobile Runner X — Lowest Rated (Score: 45/100)</h3>
+                <p><strong>Genre:</strong> Arcade | <strong>Category:</strong> Lowest Rated</p>
+                <p>Included as an example of low-rated games with heavy advertisements and repetitive controls.</p>
+            </div>
+
+            <p class="citation">
+                Information Sources: Metacritic Critic &amp; User Scores (metacritic.com) and IGN Reviews (ign.com).
+            </p>
+        </main>
+    </div>
+    <div class="container page-view" id="view-intros">
+        <aside class="side">
+            <h2>New Player Tips</h2>
+            <p>
+                Just found your game match? Read the beginner introductions on this page before you start playing so you know the basic controls and goals!
+            </p>
+
+            <h3>Quick Jump</h3>
+            <ul>
+                <li><a href="#minecraft">Minecraft Intro</a></li>
+                <li><a href="#fortnite">Fortnite Intro</a></li>
+                <li><a href="#roblox">Roblox Intro</a></li>
+                <li><a href="#rocketleague">Rocket League Intro</a></li>
+            </ul>
+        </aside>
+
+        <main class="main">
+            <h2>Game Introductions After You Find Your Match</h2>
+            <p>Here is what to expect during your first 30 minutes in each featured video game:</p>
+
+            <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=800"
+                 alt="Illuminated mechanical gaming keyboard and PC gaming desk setup"
+                 onerror="this.src='https://placehold.co/800x450/5b187a/ffffff?text=Game+Introductions';">
+            <p class="citation">Image Source: Photo by Alen Rojnic on Unsplash (unsplash.com/photos/75xPHEQBmvA).</p>
+
+            <div class="box" id="minecraft">
+                <h3>Minecraft — Beginner Introduction</h3>
+                <p><strong>What you do first:</strong> Punch trees to gather wood, craft a wooden pickaxe, and build a small shelter before nightfall when monsters appear.</p>
+                <p><strong>Best Mode for Beginners:</strong> Creative Mode (unlimited blocks) or Survival Mode on Easy difficulty.</p>
+            </div>
+
+            <div class="box" id="fortnite">
+                <h3>Fortnite — Beginner Introduction</h3>
+                <p><strong>What you do first:</strong> Jump from the Battle Bus onto the island, search chests for weapons and shields, and stay inside the shrinking safe zone.</p>
+                <p><strong>Best Mode for Beginners:</strong> Zero Build Mode, which lets you focus on movement and aiming without complex building.</p>
+            </div>
+
+            <div class="box" id="roblox">
+                <h3>Roblox — Beginner Introduction</h3>
+                <p><strong>What you do first:</strong> Create a free avatar, browse the Discover tab, and join popular beginner-friendly experiences like obstacle courses ("Obbies") or tycoon games.</p>
+                <p><strong>Best Mode for Beginners:</strong> Any top-rated front-page experience with high positive ratings.</p>
+            </div>
+
+            <div class="box" id="rocketleague">
+                <h3>Rocket League — Beginner Introduction</h3>
+                <p><strong>What you do first:</strong> Complete the 5-minute basic driving and boosting tutorial, then play a 3v3 Casual match to practice hitting the ball toward the goal.</p>
+                <p><strong>Best Mode for Beginners:</strong> Casual 3v3 or Offline Exhibition against Rookie bots.</p>
+            </div>
+
+            <p class="citation">
+                Information Sources: Official Game Beginner Guides from Minecraft.net, EpicGames.com (Fortnite), Roblox.com, and RocketLeague.com.
+            </p>
+        </main>
+    </div>
+    <div class="container page-view" id="view-contact">
+        <aside class="side">
+            <h2>Why Contact Us?</h2>
+            <ul>
+                <li>Report a broken link or website bug</li>
+                <li>Suggest a new video game to add to the library</li>
+                <li>Ask questions about how the website works</li>
+            </ul>
+            <p>Thank you for helping make <strong>Great Games For You!</strong> better for everyone!</p>
+        </aside>
+
+        <main class="main">
+            <h2>Contact the Creator / Report a Bug</h2>
+            <p>
+                Found a bug on the website or have a game you think is underrated? Fill out the form below to send a message directly to the website creator.
+            </p>
+
+            <div class="box">
+                <form action="#view-contact">
+                    <label class="form-label" for="name">Your Name:</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+                    <label class="form-label" for="email">Your Email Address:</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+                    <label class="form-label" for="topic">Reason for Contacting:</label>
+                    <select id="topic" name="topic" required>
+                        <option value="">-- Select a Topic --</option>
+                        <option value="bug">Report a Website Bug</option>
+                        <option value="suggestion">Suggest a Video Game</option>
+                        <option value="feedback">General Website Feedback</option>
+                    </select>
+
+                    <label class="form-label" for="message">Describe the Bug or Message:</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+
+                    <button type="submit" class="btn-submit">Send Message</button>
+                </form>
+            </div>
+        </main>
+    </div>
+    <footer>
+        <p><strong>Great Games For You!</strong></p>
+        <p class="footer-links">
+            <label for="page-home">Home</label> |
+            <label for="page-library">Game Library</label> |
+            <label for="page-intros">Game Introductions</label> |
+            <label for="page-contact">Contact &amp; Bugs</label>
+        </p>
+        <p>&copy; 2026 Great Games For You</p>
+    </footer>
+
 </body>
 </html>
+
